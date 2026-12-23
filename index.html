@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Chicken Dust - African Taste | Order Online</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#111;color:#fff}
+header{background:#ffcc00;color:#111;padding:15px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:26px} header p{font-size:13px;font-weight:bold}
+.badge{background:#e11d2e;color:#fff;display:inline-block;padding:5px 12px;border-radius:20px;font-size:12px;margin-top:5px}
+.hero{background:url('https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=800') center/cover;height:260px;display:flex;align-items:flex-end}
+.hero div{background:linear-gradient(transparent,#111);width:100%;padding:20px}
+.hero h2{font-size:28px;color:#ffcc00} .hero p{font-size:14px}
+.info{display:flex;gap:10px;padding:12px;flex-wrap:wrap;justify-content:center}
+.info span{background:#222;padding:8px 12px;border-radius:20px;font-size:12px}
+.section{padding:15px}
+.section h3{color:#ffcc00;margin:15px 0 10px;font-size:20px}
+.card{background:#1e1e1e;border-radius:15px;padding:15px;margin-bottom:12px;display:flex;gap:12px;align-items:center;border:1px solid #333}
+.card img{width:90px;height:90px;object-fit:cover;border-radius:12px}
+.card h4{font-size:16px} .card p{font-size:12px;color:#bbb;margin:4px 0}
+.price{color:#ffcc00;font-weight:bold;font-size:17px}
+.qty{display:flex;gap:8px;align-items:center;margin-top:8px}
+.qty button{background:#ffcc00;border:none;width:32px;height:32px;border-radius:50%;font-size:18px;font-weight:bold}
+.qty span{font-weight:bold}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#ffcc00;color:#111;padding:14px;text-align:center;font-weight:bold;font-size:17px;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);overflow:auto;padding:15px}
+.box{background:#fff;color:#111;border-radius:15px;padding:20px;max-width:500px;margin:20px auto}
+.box h3{margin-bottom:10px}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:10px;font-size:15px}
+.paybox{display:flex;gap:10px}
+.paybox label{flex:1;border:2px solid #ddd;border-radius:10px;padding:10px;text-align:center;font-size:13px;cursor:pointer}
+.paybox input{display:none} .paybox input:checked+label{border-color:#e11d2e;background:#fff0f0}
+.btn{width:100%;padding:15px;border:none;border-radius:12px;font-weight:bold;font-size:16px;margin-top:10px;cursor:pointer}
+.green{background:#25D366;color:#fff} .red{background:#e11d2e;color:#fff} .yellow{background:#ffcc00}
+.close{float:right;font-size:22px;cursor:pointer}
+.small{font-size:12px;color:#666;margin-top:8px;text-align:center}
+.loc{background:#222;padding:15px;border-radius:12px;font-size:13px;line-height:1.6}
+.loc a{color:#ffcc00}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🍗 LUCKY CHICKEN DUST</h1>
+<p>AFRICAN TASTE • TSHILAMBA</p>
+<span class="badge">OPEN NOW • 9AM - 8PM • FREE LOCAL DELIVERY</span>
+</header>
+
+<div class="hero"><div>
+<h2>Hot, Fresh, African Taste!</h2>
+<p>Order like KFC — we deliver to your door in Tshilamba</p>
+</div></div>
+
+<div class="info">
+<span>📍 Next to Makhithani Sasol Garage</span>
+<span>📞 079 911 8895</span>
+<span>⏰ 9AM - 8PM Daily</span>
+</div>
+
+<div class="section">
+<h3>🔥 With Pap, Salsa, Cabbage & Gravy</h3>
+<div id="menu1"></div>
+<h3>🍗 Chicken Only</h3>
+<div id="menu2"></div>
+
+<div class="loc">
+<b>📍 FIND US:</b><br>
+Tshandama / Tshilamba, Next to Makhithani Sasol Garage, Limpopo<br>
+<a href="https://www.google.com/maps/search/?api=1&query=Makhithani+Sasol+Garage+Tshilamba+Limpopo" target="_blank">👉 Tap to Open Location / Get Directions</a><br><br>
+<b>Services:</b> Sit-In • Takeaway • FREE Local Delivery • Catering for Weddings, Parties & Funerals<br>
+<b>We Accept:</b> All Banks • Debit Cards • NFC / Tap • Cash
+</div>
+<br><br><br>
+</div>
+
+<div class="cart" onclick="openCheckout()">🛒 VIEW CART • <span id="cartTotal">R0</span> • CHECKOUT →</div>
+
+<div class="modal" id="modal">
+<div class="box">
+<span class="close" onclick="closeModal()">×</span>
+<h3>Your Order</h3>
+<div id="cartItems"></div>
+<hr style="margin:10px 0">
+<h3>Your Details</h3>
+<input id="name" placeholder="Full Name *">
+<input id="phone" placeholder="Phone Number * e.g 079..." type="tel">
+<textarea id="address" placeholder="Delivery Address * e.g House No, Street, Tshilamba"></textarea>
+<input id="notes" placeholder="Notes (optional) e.g Extra spicy, no cabbage">
+<p style="font-size:13px;margin:8px 0"><b>How do you want to pay?</b></p>
+<div class="paybox">
+<input type="radio" name="pay" id="online" value="Pay Online - All Banks" checked>
+<label for="online">💳<br><b>Pay Online</b><br>All Banks, Card, EFT</label>
+<input type="radio" name="pay" id="cod" value="Cash on Delivery">
+<label for="cod">💵<br><b>Cash on Delivery</b><br>Pay when food arrives</label>
+</div>
+<button class="btn red" onclick="payOnline()">💳 PAY ONLINE NOW • <span id="payTotal">R0</span></button>
+<button class="btn green" onclick="orderWhatsApp()">💬 ORDER WITH CASH ON WHATSAPP</button>
+<p class="small">Pay Online is secured by Yoco / PayFast — Visa, Mastercard, Capitec, FNB, Standard Bank, Nedbank, Absa & all banks accepted.<br>Demo: Connect your Yoco link when live.</p>
+</div>
+</div>
+
+<script>
+const menu1=[
+{id:1,name:"Kota Chicken + Pap",desc:"Kota + Pap + Salsa + Cabbage + Gravy",price:50,img:"https://images.unsplash.com/photo-1598103442097-8b74394b95c6?w=400"},
+{id:2,name:"Half Chicken + Pap",desc:"Half + Pap + Salsa + Cabbage + Gravy",price:100,img:"https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=400"},
+{id:3,name:"Full Chicken + Pap",desc:"Full + Pap + Salsa + Cabbage + Gravy",price:150,img:"https://images.unsplash.com/photo-1544025162-d76694265947?w=400"},
+];
+const menu2=[
+{id:4,name:"Kota Chicken Only",desc:"Kota Chicken Only - No Pap",price:40,img:"https://images.unsplash.com/photo-1594221708779-94832f4320d1?w=400"},
+{id:5,name:"Half Chicken Only",desc:"Half Chicken Only - No Pap",price:80,img:"https://images.unsplash.com/photo-1610057099443-fde8c4d50f91?w=400"},
+{id:6,name:"Full Chicken Only",desc:"Full Chicken Only - No Pap",price:130,img:"https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=400"},
+];
+let cart={};
+function render(list,el){
+document.getElementById(el).innerHTML=list.map(m=>`
+<div class="card">
+<img src="${m.img}">
+<div style="flex:1">
+<h4>${m.name}</h4><p>${m.desc}</p>
+<div class="price">R${m.price}</div>
+<div class="qty">
+<button onclick="change(${m.id},-1)">-</button><span id="q${m.id}">0</span><button onclick="change(${m.id},1)">+</button>
+<button onclick="change(${m.id},1)" style="width:auto;padding:0 12px;border-radius:20px;font-size:13px">ADD +</button>
+</div></div></div>`).join('');
+}
+render(menu1,'menu1'); render(menu2,'menu2');
+function change(id,d){
+cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id];
+document.getElementById('q'+id).innerText=cart[id]||0;
+update();
+}
+function getAll(){return [...menu1,...menu2]}
+function total(){let t=0; for(let id in cart){let m=getAll().find(x=>x.id==id); t+=m.price*cart[id]} return t}
+function update(){
+document.getElementById('cartTotal').innerText='R'+total();
+document.getElementById('payTotal').innerText='R'+total();
+let html=''; for(let id in cart){let m=getAll().find(x=>x.id==id); html+=`<p>${m.name} x ${cart[id]} — R${m.price*cart[id]}</p>`}
+document.getElementById('cartItems').innerHTML=html||'<p>No items yet</p>';
+}
+function openCheckout(){update(); document.getElementById('modal').style.display='block'}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function getDetails(){
+let name=document.getElementById('name').value;
+let phone=document.getElementById('phone').value;
+let addr=document.getElementById('address').value;
+if(!name||!phone||!addr){alert('Please fill Name, Phone and Address'); return null}
+if(total()==0){alert('Add something to cart first'); return null}
+let items=''; for(let id in cart){let m=getAll().find(x=>x.id==id); items+=`- ${m.name} x ${cart[id]} = R${m.price*cart[id]}%0A`}
+return {name,phone,addr,items,total:total(),pay:document.querySelector('input[name="pay"]:checked').value,notes:document.getElementById('notes').value}
+}
+function orderWhatsApp(){
+let d=getDetails(); if(!d) return;
+let msg=`🔥 NEW ORDER - LUCKY CHICKEN DUST%0A%0A👤 Name: ${d.name}%0A📞 Phone: ${d.phone}%0A📍 Address: ${d.addr}%0A📝 Notes: ${d.notes}%0A💳 Payment: Cash on Delivery%0A%0A🍗 ORDER:%0A${d.items}%0A💰 TOTAL: R${d.total} (FREE Delivery)%0A⏰ Time: ${new Date().toLocaleString()}`;
+window.open(`https://wa.me/27799118895?text=${msg}`,'_blank');
+}
+function payOnline(){
+let d=getDetails(); if(!d) return;
+alert(`DEMO PAYMENT\n\nTotal: R${d.total}\nName: ${d.name}\n\nIn the LIVE version, this button will open Yoco / PayFast where customer can pay with ANY bank - Capitec, FNB, Standard, Nedbank, Absa, Visa, Mastercard.\n\nAfter payment, order will also be sent to WhatsApp automatically.`);
+orderWhatsApp();
+}
+update();
+</script>
+</body>
+</html>
